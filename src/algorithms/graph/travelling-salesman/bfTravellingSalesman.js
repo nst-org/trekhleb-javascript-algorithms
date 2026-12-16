@@ -24,7 +24,7 @@ function findAllPaths(startVertex, paths = [], path = []) {
     return !visitedSet[neighbor.getKey()];
   });
 
-  // If there no unvisited neighbors then treat current path as complete and save it.
+  // If there are no unvisited neighbors, save the current path.
   if (!unvisitedNeighbors.length) {
     paths.push(currentPath);
 
@@ -57,6 +57,14 @@ function getCycleWeight(adjacencyMatrix, verticesIndices, cycle) {
     weight += adjacencyMatrix[fromVertexIndex][toVertexIndex];
   }
 
+  // Add the weight of the edge returning to the starting vertex.
+  const lastVertex = cycle[cycle.length - 1];
+  const firstVertex = cycle[0];
+  const lastVertexIndex = verticesIndices[lastVertex.getKey()];
+  const firstVertexIndex = verticesIndices[firstVertex.getKey()];
+
+  weight += adjacencyMatrix[lastVertexIndex][firstVertexIndex];
+
   return weight;
 }
 
@@ -88,11 +96,12 @@ export default function bfTravellingSalesman(graph) {
   const verticesIndices = graph.getVerticesIndices();
   let salesmanPath = [];
   let salesmanPathWeight = null;
+
   for (let cycleIndex = 0; cycleIndex < allPossibleCycles.length; cycleIndex += 1) {
     const currentCycle = allPossibleCycles[cycleIndex];
     const currentCycleWeight = getCycleWeight(adjacencyMatrix, verticesIndices, currentCycle);
 
-    // If current cycle weight is smaller then previous ones treat current cycle as most optimal.
+    // If current cycle weight is smaller than previous ones, treat current cycle as most optimal.
     if (salesmanPathWeight === null || currentCycleWeight < salesmanPathWeight) {
       salesmanPath = currentCycle;
       salesmanPathWeight = currentCycleWeight;

@@ -48,4 +48,27 @@ describe('bfTravellingSalesman', () => {
     expect(salesmanPath[2].getKey()).toEqual(vertexD.getKey());
     expect(salesmanPath[3].getKey()).toEqual(vertexC.getKey());
   });
+
+  it('should include the return edge when calculating the shortest cycle', () => {
+    const vertexA = new GraphVertex('A');
+    const vertexB = new GraphVertex('B');
+    const vertexC = new GraphVertex('C');
+
+    const graph = new Graph(true);
+
+    graph
+      .addEdge(new GraphEdge(vertexA, vertexB, 1))
+      .addEdge(new GraphEdge(vertexB, vertexC, 1))
+      .addEdge(new GraphEdge(vertexC, vertexA, 100))
+      .addEdge(new GraphEdge(vertexA, vertexC, 2))
+      .addEdge(new GraphEdge(vertexC, vertexB, 2))
+      .addEdge(new GraphEdge(vertexB, vertexA, 1));
+
+    const salesmanPath = bfTravellingSalesman(graph);
+
+    expect(salesmanPath.length).toBe(3);
+    expect(salesmanPath[0].getKey()).toEqual('A');
+    expect(salesmanPath[1].getKey()).toEqual('C');
+    expect(salesmanPath[2].getKey()).toEqual('B');
+  });
 });
