@@ -39,15 +39,17 @@ describe('topologicalSort', () => {
 
     expect(sortedVertices).toBeDefined();
     expect(sortedVertices.length).toBe(graph.getAllVertices().length);
-    expect(sortedVertices).toEqual([
-      vertexB,
-      vertexD,
-      vertexA,
-      vertexC,
-      vertexE,
-      vertexH,
-      vertexF,
-      vertexG,
-    ]);
+    // There can be more than one correct order, so check the rule instead:
+    // for every edge, the start vertex must come before the end vertex.
+    const position = {};
+    sortedVertices.forEach((vertex, index) => {
+      position[vertex.getKey()] = index;
+    });
+
+    graph.getAllEdges().forEach((edge) => {
+      const startPosition = position[edge.startVertex.getKey()];
+      const endPosition = position[edge.endVertex.getKey()];
+      expect(startPosition).toBeLessThan(endPosition);
+    });
   });
 });
