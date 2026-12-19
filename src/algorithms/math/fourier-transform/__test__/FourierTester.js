@@ -1,5 +1,11 @@
 import ComplexNumber from '../../complex-number/ComplexNumber';
 
+// Each test case has an input and the output we expect back.
+// input: the signal, a list of values measured one after another in time.
+// output: one entry for each frequency found in the signal.
+// amplitude is how strong that frequency is, re/im is the same answer as a complex number,
+// and phase is in degrees (the tests call getPolarForm(false), and false means degrees).
+
 export const fourierTestCases = [
   {
     input: [
