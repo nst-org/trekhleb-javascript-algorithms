@@ -63,6 +63,25 @@ describe('Knapsack', () => {
     expect(knapsack.selectedItems.length).toBe(0);
   });
 
+  it('should solve 0/1 knapsack problem with zero max weight', () => {
+    const possibleKnapsackItems = [
+      new KnapsackItem({ value: 1, weight: 1 }),
+      new KnapsackItem({ value: 4, weight: 3 }),
+      new KnapsackItem({ value: 5, weight: 4 }),
+      new KnapsackItem({ value: 7, weight: 5 }),
+    ];
+
+    const maxKnapsackWeight = 0;
+
+    const knapsack = new Knapsack(possibleKnapsackItems, maxKnapsackWeight);
+
+    knapsack.solveZeroOneKnapsackProblem();
+
+    expect(knapsack.totalValue).toBe(0);
+    expect(knapsack.totalWeight).toBe(0);
+    expect(knapsack.selectedItems.length).toBe(0);
+  });
+
   it('should solve 0/1 knapsack problem with all equal weights', () => {
     const possibleKnapsackItems = [
       new KnapsackItem({ value: 5, weight: 1 }),
