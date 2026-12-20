@@ -40,6 +40,13 @@ three edits:
 2. sitt**e**n → sitt**i**n (substitution of "i" for "e")
 3. sittin → sittin**g** (insertion of "g" at the end).
 
+
+In simple words, it takes **3 steps** to turn `"kitten"` into `"sitting"`:
+1. Swap **`k`** for **`s`** (`kitten` → `sitten`)
+2. Swap **`e`** for **`i`** (`sitten` → `sittin`)
+3. Add **`g`** at the end (`sittin` → `sitting`
+
+)
 ## Applications
 
 This has a wide range of applications, for instance, spell checkers, correction 

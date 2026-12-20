@@ -39,7 +39,7 @@ comparison-based sorts (and worse if keys are much longer than `log n`).
 
 | Name                  | Best            | Average             | Worst               | Memory    | Stable    | Comments  |
 | --------------------- | :-------------: | :-----------------: | :-----------------: | :-------: | :-------: | :-------- |
-| **Radix sort**        | n * k           | n * k               | n * k               | n + k     | Yes       | k - length of longest key |
+| **Radix sort**        | n * w           | n * w               | n * w               | n + w     | Yes       | w - length of longest key |
 
 ## References
 
