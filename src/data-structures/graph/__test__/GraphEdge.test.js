@@ -7,8 +7,8 @@ describe('GraphEdge', () => {
     const endVertex = new GraphVertex('B');
     const edge = new GraphEdge(startVertex, endVertex);
 
-    expect(edge.startVertex).toEqual(startVertex);
-    expect(edge.endVertex).toEqual(endVertex);
+    expect(edge.startVertex).toBe(startVertex);
+    expect(edge.endVertex).toBe(endVertex);
     expect(edge.weight).toEqual(0);
   });
 
@@ -17,8 +17,8 @@ describe('GraphEdge', () => {
     const endVertex = new GraphVertex('B');
     const edge = new GraphEdge(startVertex, endVertex, 10);
 
-    expect(edge.startVertex).toEqual(startVertex);
-    expect(edge.endVertex).toEqual(endVertex);
+    expect(edge.startVertex).toBe(startVertex);
+    expect(edge.endVertex).toBe(endVertex);
     expect(edge.weight).toEqual(10);
   });
 
@@ -27,14 +27,14 @@ describe('GraphEdge', () => {
     const vertexB = new GraphVertex('B');
     const edge = new GraphEdge(vertexA, vertexB, 10);
 
-    expect(edge.startVertex).toEqual(vertexA);
-    expect(edge.endVertex).toEqual(vertexB);
+    expect(edge.startVertex).toBe(vertexA);
+    expect(edge.endVertex).toBe(vertexB);
     expect(edge.weight).toEqual(10);
 
     edge.reverse();
 
-    expect(edge.startVertex).toEqual(vertexB);
-    expect(edge.endVertex).toEqual(vertexA);
+    expect(edge.startVertex).toBe(vertexB);
+    expect(edge.endVertex).toBe(vertexA);
     expect(edge.weight).toEqual(10);
   });
 
