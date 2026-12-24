@@ -91,11 +91,7 @@ export default class GraphVertex {
    * @returns {boolean}
    */
   hasNeighbor(vertex) {
-    const vertexNode = this.edges.find({
-      callback: (edge) => edge.startVertex === vertex || edge.endVertex === vertex,
-    });
-
-    return !!vertexNode;
+    return !!this.findEdge(vertex);
   }
 
   /**
@@ -104,7 +100,8 @@ export default class GraphVertex {
    */
   findEdge(vertex) {
     const edgeFinder = (edge) => {
-      return edge.startVertex === vertex || edge.endVertex === vertex;
+      const neighbor = edge.startVertex === this ? edge.endVertex : edge.startVertex;
+      return neighbor === vertex;
     };
 
     const edge = this.edges.find({ callback: edgeFinder });
